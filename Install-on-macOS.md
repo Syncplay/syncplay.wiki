@@ -24,10 +24,4 @@ These instructions work with Syncplay v1.5.0 RC1 on macOS 10.10+.
 <li>Click <b>Open</b> in the dialog that pops up. Syncplay should open.<br/><br/>
 <img src="http://www.albertosottile.it/syncplay/images/sync_ctrl_open.png" width="400"></li>
 
-You only have to do this the first time Syncplay is opened on your system. From now on, you are all set to use Syncplay with your favorite media player.
-
-### Troubleshooting
-
-<strong>"You are running version 0.2.8 of the Syncplay interface module for VLC, but Syncplay is designed to run with version 0.3.3 and above"</strong>
-
-The problem is that the syncplay.lua file goes to /Applications instead of /Applications/VLC.app/Contents/MacOS/share/lua/intf/ - please manually copy the file from the /Applications folder to the /intf folder.
+You only have to do this the first time Syncplay is opened on your system. From now on, you are all set to use Syncplay with your favourite media player.
