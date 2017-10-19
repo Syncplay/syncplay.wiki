@@ -3,7 +3,7 @@ These instructions work with Syncplay v1.5.0 RC1 on macOS 10.10+.
 <ol>
 <li> Download the latest release of Syncplay for macOS from <a href="http://syncplay.pl/Syncplay_1.5.0_RC1.dmg">http://syncplay.pl/Syncplay_1.5.0_RC1.dmg</a>.</li>
 <li>Open the downloaded .dmg file.</li>
-<li>Drag the <b>Sycnplay</b> icon on the <b>Applications</b> folder.<br/><br/>
+<li>Drag the <b>Syncplay</b> icon on the <b>Applications</b> folder.<br/><br/>
 <img src="http://www.albertosottile.it/syncplay/images/drag.png" width="300"></li>
 </ol>
 
