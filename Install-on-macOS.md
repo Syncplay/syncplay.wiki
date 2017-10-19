@@ -30,4 +30,4 @@ You only have to do this the first time Syncplay is opened on your system. From 
 
 <strong>"You are running version 0.2.8 of the Syncplay interface module for VLC, but Syncplay is designed to run with version 0.3.3 and above"</strong>
 
-<em>The problem is that the syncplay.lua file goes to /Applications instead of /Applications/VLC.app/Contents/MacOS/share/lua/intf/ - please manually copy the file from the /Applications folder to the /intf folder.</em>
+The problem is that the syncplay.lua file goes to /Applications instead of /Applications/VLC.app/Contents/MacOS/share/lua/intf/ - please manually copy the file from the /Applications folder to the /intf folder.
