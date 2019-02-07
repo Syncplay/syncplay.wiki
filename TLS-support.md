@@ -9,7 +9,7 @@ The following contains some information about the client- and server-side suppor
 Our plan is to gradually roll out the client support for TLS in the following releases for all the platforms. 
 
 ### Windows
-Packaged binaries of version X.X.X do not support TLS due to an incompatibility between `py2exe`, the module that we use to create the executable for Syncplay, and `cryptography`, one of the Python libraries required by this feature. Windows users can still connect to TLS-enabled servers, but their clients will not negotiate encrypted connections. We plan to introduce Opportunistic TLS on Windows in a future release.
+Packaged binaries of version X.X.X do not support TLS due to an incompatibility between `py2exe` (the module that we use to create the executable for Syncplay) and `cryptography` (one of the Python libraries required by this feature). Windows users can still connect to TLS-enabled servers, but their clients will not negotiate encrypted connections. We plan to introduce Opportunistic TLS on Windows in a future release.
 
 ### macOS
 The packaged .app of version X.X.X supports Opportunistic TLS. When connecting to any server, the client will try to negotiate a TLS connection, and will fall back to an unencrypted channel when that feature is not available. We encourage all the macOS users to upgrade their clients and try out this feature on our public servers.
