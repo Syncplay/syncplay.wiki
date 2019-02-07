@@ -30,7 +30,7 @@ From version X.X.X a `--tls [path]` option has been added to `syncplayServer.py`
 In addition, Syncplay offers the Diffie-Hellman based key exchange to provide perfect forward secrecy (see [here](https://twistedmatrix.com/documents/current/core/howto/ssl.html#tls-protocol-options) for further information). This features require DH key generation parameters that can be created from the server shell by running
 `openssl dhparam -out dh_param.pem -2 1024` as detailed [here](https://twistedmatrix.com/documents/18.9.0/api/twisted.internet.ssl.DiffieHellmanParameters.html).
 
-When executed with the `--tls [path]` option, the server expects four files in the folder indicated in `path` (we use the `certbot` naming scheme detailed [here](https://certbot.eff.org/docs/using.html#where-are-my-certificates):
+When executed with the `--tls [path]` option, the server expects four files in the folder indicated in `path` (we use the `certbot` naming scheme detailed [here](https://certbot.eff.org/docs/using.html#where-are-my-certificates)):
 - `cert.pem`: the certificate issued by the CA,
 - `privkey.pem`: the private key for the certificate,
 - `chain.pem`: the additional intermediate certificates that clients will need in order to validate the server certificate,
