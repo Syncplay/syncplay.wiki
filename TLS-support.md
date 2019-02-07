@@ -9,7 +9,7 @@ The following contains some information about the client- and server-side suppor
 Our plan is to gradually roll out the client support for TLS in the following releases for all the platforms. 
 
 ### Windows
-Packaged binaries of version X.X.X do not support TLS due to an incompatibility between `py2exe`, the module that we use to create the executable for Syncplay, and `cryptography`, one of the Python libraries required by this feature. Windows users can still connect to TLS-enabled servers, but their clients will not negotiate encrypted connections. We plan to introduce Opportunistic TLS on Windows in the upcoming releases.
+Packaged binaries of version X.X.X do not support TLS due to an incompatibility between `py2exe`, the module that we use to create the executable for Syncplay, and `cryptography`, one of the Python libraries required by this feature. Windows users can still connect to TLS-enabled servers, but their clients will not negotiate encrypted connections. We plan to introduce Opportunistic TLS on Windows in a future release.
 
 ### macOS
 The packaged .app of version X.X.X supports Opportunistic TLS. When connecting to any server, the client will try to negotiate a TLS connection, and will fall back to an unencrypted channel when that feature is not available. We encourage all the macOS users to upgrade their clients and try out this feature on our public servers.
@@ -19,7 +19,7 @@ Starting from _xxxxxxx (commit hash)_, users on `git master` can use Opportunist
 
 ## Server
 
-~~All our public servers now support Opportunistic TLS. Users are encouraged to upgrade their client to test this feature.~~ _(crossing to be removed once the servers are up and running)_
+~~All our public servers now support Opportunistic TLS. Users are encouraged to upgrade their clients to test this feature.~~ _(crossing to be removed once the servers are up and running)_
 
 ### How can I support Opportunistic TLS in my server?
 
@@ -30,7 +30,7 @@ From version X.X.X a `--tls [path]` option has been added to `syncplayServer.py`
 In addition, Syncplay offers the Diffie-Hellman based key exchange to provide perfect forward secrecy (see [here](https://twistedmatrix.com/documents/current/core/howto/ssl.html#tls-protocol-options) for further information). This features require DH key generation parameters that can be created from the server shell by running
 `openssl dhparam -out dh_param.pem -2 1024` as detailed [here](https://twistedmatrix.com/documents/18.9.0/api/twisted.internet.ssl.DiffieHellmanParameters.html).
 
-When executed with the `--tls [path]` option, the server expects four files in the folder indicated in `path`:
+When executed with the `--tls [path]` option, the server expects four files in the folder indicated in `path` (we use the `certbot` naming scheme detailed [here](https://certbot.eff.org/docs/using.html#where-are-my-certificates):
 - `cert.pem`: the certificate issued by the CA,
 - `privkey.pem`: the private key for the certificate,
 - `chain.pem`: the additional intermediate certificates that clients will need in order to validate the server certificate,
