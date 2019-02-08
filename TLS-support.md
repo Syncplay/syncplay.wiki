@@ -36,4 +36,4 @@ When executed with the `--tls [path]` option, the server expects four files in 
 - `chain.pem`: the additional intermediate certificates that clients will need in order to validate the server certificate,
 - `dh_param.pem`: the DH key generation parameters described before.
 
-If any of these files or of the required libraries is missing, the server will start without the Opportunistic TLS support, providing an error message and a warning: `TLS support is not enabled`.
+If any of these files or the required libraries is missing, the server will start without the Opportunistic TLS support, providing an error message and a warning: `TLS support is not enabled`.
