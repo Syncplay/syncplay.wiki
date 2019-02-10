@@ -27,13 +27,9 @@ First of all, the `twisted[tls]` and `certifi` Python modules are required to ru
 
 From version X.X.X a `--tls [path]` option has been added to `syncplayServer.py`. The folder specified in `path` has to contain the certificates needed to sign and establish a verifiable TLS connection. Syncplay does not support self-signed certificates, as they cannot be independently verified by the client. You can easily obtain CA signed certificates from [Let's Encrypt](https://letsencrypt.org) for free. For a successful verification, it is mandatory that the certificate is issued for the same hostname used by the server.
 
-In addition, Syncplay offers the Diffie-Hellman based key exchange to provide perfect forward secrecy (see [here](https://twistedmatrix.com/documents/current/core/howto/ssl.html#tls-protocol-options) for further information). This features require DH key generation parameters that can be created from the server shell by running
-`openssl dhparam -out dh_param.pem -2 1024` as detailed [here](https://twistedmatrix.com/documents/18.9.0/api/twisted.internet.ssl.DiffieHellmanParameters.html).
-
-When executed with the `--tls [path]` option, the server expects four files in the folder indicated in `path` (we use the `certbot` naming scheme detailed [here](https://certbot.eff.org/docs/using.html#where-are-my-certificates)):
+When executed with the `--tls [path]` option, the server expects three files in the folder indicated in `path` (we use the `certbot` naming scheme detailed [here](https://certbot.eff.org/docs/using.html#where-are-my-certificates)):
 - `cert.pem`: the certificate issued by the CA,
 - `privkey.pem`: the private key for the certificate,
-- `chain.pem`: the additional intermediate certificates that clients will need in order to validate the server certificate,
-- `dh_param.pem`: the DH key generation parameters described before.
+- `chain.pem`: the additional intermediate certificates that clients will need in order to validate the server certificate.
 
 If any of these files or the required libraries is missing, the server will start without the Opportunistic TLS support, providing an error message and a warning: `TLS support is not enabled`.
