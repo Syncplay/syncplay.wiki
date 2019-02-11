@@ -33,3 +33,5 @@ When executed with the `--tls [path]` option, the server expects three files in
 - `chain.pem`: the additional intermediate certificates that clients will need in order to validate the server certificate.
 
 If any of these files or the required libraries is missing, the server will start without the Opportunistic TLS support, providing an error message and a warning: `TLS support is not enabled`.
+
+**NOTE:** please ensure that your certificates are valid for your domain name. If the client is unable to verify the certificates, it will prevent the connection entirely. In this case, there will be no attempt to establish an unencrypted connection, imitating the behavior of modern browsers. We use the `certifi` store [(link)](https://certifi.io/en/latest/) to validate certificates. If you experience troubles in making clients validate your certificates, we encourage you to disable TLS on your server and privately test them before enabling this feature again.
