@@ -1,6 +1,6 @@
 From version X.X.X Syncplay is starting to support [Opportunistic TLS](https://en.wikipedia.org/wiki/Opportunistic_TLS) to provide a secure and encrypted connection between the clients and the server, as in modern https-based websites.
 
-Why Opportunistic TLS? To provide complete retro-compatibility, the connection starts using the usual protocol (TCP) then, if both the client and the server support this feature, it switches to the secure protocol TLS before transmitting any data. You will be notified of this switch from the user interface of your client _(talk here about the lock icon, maybe?)_. If either the client or the server does not support TLS, the connection will continue to use an unencrypted channel, as before the introduction of this feature. 
+Why Opportunistic TLS? To provide complete retro-compatibility, the connection starts using the usual protocol (TCP) then, if both the client and the server support this feature, it switches to the secure protocol TLS before transmitting any data. You will be notified of this switch from the user interface of your client. If either the client or the server does not support TLS, the connection will continue to use an unencrypted channel, as before the introduction of this feature. 
 
 The following contains some information about the client- and server-side support of this feature.
 
