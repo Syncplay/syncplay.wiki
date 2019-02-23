@@ -15,7 +15,14 @@ Packaged binaries of version 1.6.3 do not support TLS due to an incompatibility 
 The packaged .app of version 1.6.3 supports Opportunistic TLS. When connecting to any server, the client will try to negotiate a TLS connection, and will fall back to an unencrypted channel when that feature is not available. We encourage all the macOS users to upgrade their clients and try out this feature on our public servers.
 
 ### Linux/*BSD
-Starting from [32085f8](https://github.com/Syncplay/syncplay/commit/32085f80a32d83529128230ad5801004636ba96d), users on `git master` can use Opportunistic TLS in their clients. To enable this feature, the `twisted[tls]` and `certifi` Python modules are needed (they can be installed either via `pip` or the OS package manager). Syncplay will not attempt a TLS connection if one of the dependencies is missing from the system. 
+Starting from [32085f8](https://github.com/Syncplay/syncplay/commit/32085f80a32d83529128230ad5801004636ba96d), users on `git master` can use Opportunistic TLS in their clients. To enable this feature, the `twisted[tls]` and `certifi` Python modules are needed, and they can be installed using `pip`. Alternatively, the following packages need to be installed from the OS package manager to enable Opportunistic TLS:
+```
+'certifi' >= 2018.11.29,
+'pyopenssl >= 16.0.0',
+'service_identity',
+'idna >= 0.6, != 2.3'
+```
+Syncplay will not attempt a TLS connection if one of the dependencies is missing from the system. 
 
 ## Server
 
@@ -23,7 +30,13 @@ Starting from [32085f8](https://github.com/Syncplay/syncplay/commit/32085f80a32d
 
 ### How can I support Opportunistic TLS in my server?
 
-First of all, the `twisted[tls]` and `certifi` Python modules are required to run a server that supports Opportunistic TLS. 
+To enable the server support of Opportunistic TLS, the `twisted[tls]` and `certifi` Python modules are required. These modules can be installed using `pip`. Alternatively, the following packages need to be installed from the OS package manager:
+```
+'certifi' >= 2018.11.29,
+'pyopenssl >= 16.0.0',
+'service_identity',
+'idna >= 0.6, != 2.3'
+```
 
 From version 1.6.3 a `--tls [path]` option has been added to `syncplayServer.py`. The folder specified in `path` has to contain the certificates needed to sign and establish a verifiable TLS connection. Syncplay does not support self-signed certificates, as they cannot be independently verified by the client. You can easily obtain CA signed certificates from [Let's Encrypt](https://letsencrypt.org) for free. For a successful verification, it is mandatory that the certificate is issued for the same hostname used by the server.
 
