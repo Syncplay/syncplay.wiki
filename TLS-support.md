@@ -26,7 +26,7 @@ Syncplay will not attempt a TLS connection if one of the dependencies is missing
 
 ## Server
 
-~~All our public servers now support Opportunistic TLS. Users are encouraged to upgrade their clients to test this feature.~~ _(crossing to be removed once the servers are up and running)_
+All our public servers now support Opportunistic TLS. Users are encouraged to upgrade their clients to test this feature.
 
 ### How can I support Opportunistic TLS in my server?
 
