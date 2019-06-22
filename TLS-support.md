@@ -6,13 +6,11 @@ The following contains some information about the client- and server-side suppor
 
 ## Client
 
-Our plan is to gradually roll out the client support for TLS in the following releases for all the platforms. 
-
 ### Windows
-Packaged binaries of version 1.6.3 do not support TLS due to an incompatibility between `py2exe` (the module that we use to create the executable for Syncplay) and `cryptography` (one of the Python libraries required by this feature). Windows users can still connect to TLS-enabled servers, but their clients will not negotiate encrypted connections. We plan to introduce Opportunistic TLS on Windows in a future release.
+Version 1.6.4 introduces the support for Opportunistic TLS on Windows. When connecting to any server, the client will try to negotiate a TLS connection and will fall back to an unencrypted channel when that feature is not available. We encourage all the Windows users to upgrade their clients and try out this feature on our public servers.
 
 ### macOS
-The packaged .app of version 1.6.3 supports Opportunistic TLS. When connecting to any server, the client will try to negotiate a TLS connection, and will fall back to an unencrypted channel when that feature is not available. We encourage all the macOS users to upgrade their clients and try out this feature on our public servers.
+The packaged .app for macOS supports Opportunistic TLS since version 1.6.3.
 
 ### Linux/*BSD
 Starting from [32085f8](https://github.com/Syncplay/syncplay/commit/32085f80a32d83529128230ad5801004636ba96d), users on `git master` can use Opportunistic TLS in their clients. To enable this feature, the `twisted[tls]` and `certifi` Python modules are needed, and they can be installed using `pip`. Alternatively, the following packages need to be installed from the OS package manager to enable Opportunistic TLS:
