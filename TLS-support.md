@@ -26,6 +26,8 @@ Syncplay will not attempt a TLS connection if one of the dependencies is missing
 
 All our public servers now support Opportunistic TLS. Users are encouraged to upgrade their clients to test this feature.
 
+For advice on how to run a server with TLS on Linux without running as root see the discussion of [Issue #245](https://github.com/Syncplay/syncplay/wiki/TLS-support).
+
 ### How can I support Opportunistic TLS in my server?
 
 To enable the server support of Opportunistic TLS, the `twisted[tls]` and `certifi` Python modules are required. These modules can be installed using `pip`. Alternatively, the following packages need to be installed from the OS package manager:
