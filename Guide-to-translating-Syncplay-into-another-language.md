@@ -1,5 +1,3 @@
-# Guide to translating Syncplay into another language
-
 ## Part 1 - Choose your translation approach
 
 The first thing you have to do is decide whether you are going to use the GitHub system to make the translations or if you want to just email us your translation:
