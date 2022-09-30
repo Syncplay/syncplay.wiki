@@ -25,7 +25,7 @@ A few things to bear in mind for these message translations:
 * Throughout, messages are in the format of `"message-name": "message-text"`. Translate the message text, but not the message name. Do not translate any of the comments which come after a # symbol.
 * In some cases there are comments which explain the order in which the `{}` messages will be replaced with variables. You either have to follow this order in how you word your message, or use {0} {1} {2} etc to place the variables in the order you desire. For example if the variables are person ("Bob") and food ("Pizza") then `"{} likes {}"` and `"{0} likes {1}"` would both display as `"Bob likes Pizza"`. On the other and, the message `"{1} is liked by {0}"` would be displayed as `"Pizza is liked by Bob"`.
 * There is limited space for the messages in the Windows installer (messages starting with `"installer-"`), so try to use shorter translations where possible.
-* Really long names for the option settings title will make the settings window really long, so try to keep "basics-label", ""readiness-label", "sync-label", "messages-label" and "misc-label" to 12 characters or less if possible.
+* Really long names for the option settings title will make the settings window really long, so try to keep "basics-label", "readiness-label", "sync-label", "messages-label" and "misc-label" to 12 characters or less if possible.
 
 _If you are emailing in your submission, you can skip Steps 2 and 3 and go straight to Part 3._
 
