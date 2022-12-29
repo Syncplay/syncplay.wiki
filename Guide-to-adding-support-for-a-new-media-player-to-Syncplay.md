@@ -20,7 +20,7 @@ See https://github.com/Syncplay/syncplay/blob/master/syncplay/players/basePlayer
 
 * **askForStatus**: This method is supposed to execute updatePlayerStatus(paused, position) on client using the arguments: boolean paused and float position in seconds. See https://github.com/Syncplay/syncplay/blob/master/syncplay/players/mpv.py for an example implementation.
 *  **displayMessage**: Displays an OSD message for a specified duration. OSDType can be the constants OSD_NOTIFICATION, OSD_ALERT or OSD_CHAT; mood can be the constants MESSAGE_NEUTRAL, MESSAGE_BADNEWS or MESSAGE_GOODNEWS.
-* **Drop**: Clean-up connection with player before Syncplay will close down.
+* **Drop**: Clean-up connection with player before Syncplay will close down. Generally this involves sending an exit/quit message to shut the player down.
 * **Run**: Start up the player, returns its instance.
 * **setPaused**: Sets playing/paused states.
 * **setFeatures**: Used to tell the mpv implementation to send various initiation commands. You can normally just pass this, as per VLC: https://github.com/Syncplay/syncplay/blob/master/syncplay/players/vlc.py
