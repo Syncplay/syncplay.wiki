@@ -32,6 +32,7 @@ See https://github.com/Syncplay/syncplay/blob/master/syncplay/players/basePlayer
 * **openCustomOpenDialog**: You don't usually need this because opening a custom open dialog is not normal.
 * **getPlayerPathErrors**: You can probably just return none here. This is meant for returning an error if your media player has to be given a media path to start but no path has been specified (i.e. mplayer2).
 
+Note: When a media file is loaded (or more specifically when the path, filename or duration changes), this should trigger an update send to  self._client.updateFile which should be run through a thread. See mpv/VLC implementations.
 
 # Supporting a variant of a currently supported player
 
