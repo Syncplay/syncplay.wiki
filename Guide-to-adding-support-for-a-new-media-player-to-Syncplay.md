@@ -1,6 +1,6 @@
 While 99% of the time the best option is to use mpv, if you want to develop and maintain support for a different media player then this guide is for you.
 
-This guide is not super detailed because it expects a high level of pre-existing development knowledge.
+This guide is not super detailed because it expects a high level of pre-existing development knowledge and for people to refer to the existing implementations to see how it is supposed to behave.
 
 # Main methods and variables
 
