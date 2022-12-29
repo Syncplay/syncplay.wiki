@@ -34,6 +34,8 @@ See https://github.com/Syncplay/syncplay/blob/master/syncplay/players/basePlayer
 
 Note: When a media file is loaded (or more specifically when the path, filename or duration changes), this should trigger an update send to  self._client.updateFile which should be run through a thread. See mpv/VLC implementations.
 
+Note: It is important that when the media player is closed that it also ends Syncplay using elf.drop(). If relevant you can ask Syncplay to first display an error message by calling self._client.ui.showErrorMessage from a thread. See mpv for an example of how to do this.
+
 # Supporting a variant of a currently supported player
 
 The most common use case is to add support for a variant of a currently supported media player. 
