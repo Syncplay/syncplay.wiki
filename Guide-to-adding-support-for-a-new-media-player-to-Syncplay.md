@@ -15,7 +15,7 @@ alertOSDSupported = True # True if media player supports alert messages for that
 osdMessageSeparator = "; " # Separator for when Syncplay has to send multiple messages at once (might want to be something like "\n" if the media player supports it)
 ```
 
-## Methods
+## Methods to implement
 See https://github.com/Syncplay/syncplay/blob/master/syncplay/players/basePlayer.py for details on precise input variables, etc. See existing media player implementations if additional clarity is required.
 
 * **askForStatus**: This method is supposed to execute updatePlayerStatus(paused, position) on client using the arguments: boolean paused and float position in seconds. See https://github.com/Syncplay/syncplay/blob/master/syncplay/players/mpv.py for an example implementation.
@@ -32,9 +32,11 @@ See https://github.com/Syncplay/syncplay/blob/master/syncplay/players/basePlayer
 * **openCustomOpenDialog**: You don't usually need this because opening a custom open dialog is not normal.
 * **getPlayerPathErrors**: You can probably just return none here. This is meant for returning an error if your media player has to be given a media path to start but no path has been specified (i.e. mplayer2).
 
-Note: When a media file is loaded (or more specifically when the path, filename or duration changes), this should trigger an update send to  self._client.updateFile which should be run through a thread. See mpv/VLC implementations.
+## Methods to call in response to media player events
 
-Note: It is important that when the media player is closed that it also ends Syncplay using elf.drop(). If relevant you can ask Syncplay to first display an error message by calling self._client.ui.showErrorMessage from a thread. See mpv for an example of how to do this.
+* When a media file is loaded (or more specifically when the path, filename or duration changes), this should trigger an update send to  self._client.updateFile which should be run through a thread. See mpv/VLC implementations.
+
+* When the media player is closed that it also ends Syncplay using elf.drop(). If relevant you can ask Syncplay to first display an error message by calling self._client.ui.showErrorMessage from a thread. See mpv for an example of how to do this.
 
 # Supporting a variant of a currently supported player
 
