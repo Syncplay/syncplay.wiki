@@ -52,9 +52,6 @@ To do this you can:
 
 # Supporting a new media player
 
-If you want to support a new media player ensure it has an API that can do the following things:
-1. Pause and 
-
 From Syncplay's side, you need to:
 1. Add paths relating to your new media player to syncplay/constants.py in a similar manner to MPV_PATHS. This is where Syncplay will look for the media player, and you will be making use of this later in your implementation of getDefaultPlayerPathsList. Look for where the existing paths are and put your new one after the existing ones.
 2. In syncplay/constants.py create a constant for your icon using your own new player of the _ICONPATH constant - this will want to be a .png file that you add to the repository.
