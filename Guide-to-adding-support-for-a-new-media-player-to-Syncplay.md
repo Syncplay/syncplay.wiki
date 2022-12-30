@@ -18,15 +18,15 @@ osdMessageSeparator = "; " # Separator for when Syncplay has to send multiple me
 ## Methods to implement
 See https://github.com/Syncplay/syncplay/blob/master/syncplay/players/basePlayer.py for details on precise input variables, etc. See existing media player implementations if additional clarity is required.
 
-* **askForStatus**: This method is supposed to execute updatePlayerStatus(paused, position) on client using the arguments: boolean paused and float position in seconds. See https://github.com/Syncplay/syncplay/blob/master/syncplay/players/mpv.py for an example implementation.
-*  **displayMessage**: Displays an OSD message for a specified duration. OSDType can be the constants OSD_NOTIFICATION, OSD_ALERT or OSD_CHAT; mood can be the constants MESSAGE_NEUTRAL, MESSAGE_BADNEWS or MESSAGE_GOODNEWS.
+* **askForStatus**: This method is supposed to execute updatePlayerStatus(paused as a Boolean, position in floating point seconds) on client using the arguments: boolean paused and float position in seconds. See https://github.com/Syncplay/syncplay/blob/master/syncplay/players/mpv.py for an example implementation.
+*  **displayMessage**: Displays an OSD message for a specified duration. OSDType can be the constants OSD_NOTIFICATION, OSD_ALERT or OSD_CHAT; mood can be the constants MESSAGE_NEUTRAL, MESSAGE_BADNEWS or MESSAGE_GOODNEWS. Syncplay assumes that the player has an implementation for this, so it needs to be included even if it is just a `pass` stub.
 * **Drop**: Clean-up connection with player before Syncplay will close down. Generally this involves sending an exit/quit message to shut the player down.
-* **Run**: Start up the player, returns its instance.
-* **setPaused**: Sets playing/paused states.
+* **Run**: Start up the player. Note:  `run()` needs to call `client.initPlayer` with the new player instance and not just return that instance.
+* **setPaused**: Sets playing/paused states. Uses Boolean.
 * **setFeatures**: Used to tell the mpv implementation to send various initiation commands. You can normally just pass this, as per VLC: https://github.com/Syncplay/syncplay/blob/master/syncplay/players/vlc.py
-* **setPosition**: Sets position of media player (might be an invalid position).
+* **setPosition**: Sets position of media player (might be an invalid position). Uses floating point seconds.
 * **setSpeed**: Set playback rate (usually 1, but can be different if slowing down due to time difference, etc).
-* **openFile**: Specifies a file to open in the media player. Might be a URL. resetPosition is used to specify whether Syncplay wants the player to set position to 0 when the file is loaded or to retain the current playback position.
+* **openFile**: Specifies a file to open in the media player. Might be a URL. The Boolean resetPosition is used to specify whether Syncplay wants the player to set position to 0 when the file is loaded or to retain the current (previous) playback position. This might require the position to be set to self._client.getGlobalPosition() in the event that resetPosition is False but the position is automatically reset by the player. Note: openFile is not supposed to change the paused state from what it was before the openFile, but in some cases Syncplay will try to pause at the same time as the playlist advances if not everyone is ready. This is accomplished through a setPaused command being sent around the same time as the openFile command.
 * **getDefaultPlayerPathsList**: Returns a list of relevant media player constants file and returns making use of getExpandedPath. See mpv and VLC for example implementations.
 * **isValidPlayerPath**: Return true if the media player path is recognised as that for your media player (e.g. it is VLC if it contains vlc in the path). Don't always return true, or Syncplay will think all paths relate to this media player!
 * **openCustomOpenDialog**: You don't usually need this because opening a custom open dialog is not normal.
