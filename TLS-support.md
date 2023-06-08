@@ -19,6 +19,7 @@ Starting from [32085f8](https://github.com/Syncplay/syncplay/commit/32085f80a32d
 'pyopenssl >= 16.0.0',
 'service_identity',
 'idna >= 0.6, != 2.3'
+'pem >= 21.2.0'
 ```
 Syncplay will not attempt a TLS connection if one of the dependencies is missing from the system. 
 
