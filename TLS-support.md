@@ -16,10 +16,10 @@ The packaged .app for macOS supports Opportunistic TLS since version 1.6.3.
 Starting from [32085f8](https://github.com/Syncplay/syncplay/commit/32085f80a32d83529128230ad5801004636ba96d), users on `git master` can use Opportunistic TLS in their clients. To enable this feature, the `twisted[tls]` and `certifi` Python modules are needed, and they can be installed using `pip`. Alternatively, the following packages need to be installed from the OS package manager to enable Opportunistic TLS:
 ```
 'certifi' >= 2018.11.29,
-'pyopenssl >= 16.0.0',
+'pyopenssl' >= 16.0.0,
 'service_identity',
-'idna >= 0.6, != 2.3'
-'pem >= 21.2.0'
+'idna' >= 0.6, != 2.3
+'pem' >= 21.2.0
 ```
 Syncplay will not attempt a TLS connection if one of the dependencies is missing from the system. 
 
